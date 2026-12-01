@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shopnow-admin
+  namespace: seema-shopnow
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: shopnow-admin
+  template:
+    metadata:
+      labels:
+        app: shopnow-admin
+    spec:
+      containers:
+        - name: admin
+          image: 495504746163.dkr.ecr.ap-southeast-2.amazonaws.com/seema-shopnow/admin:24d63f1
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 20
+            periodSeconds: 20

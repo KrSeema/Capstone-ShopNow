@@ -1,0 +1,274 @@
+[
+    {
+        "Id": "2a27d56f85067bab13f46c661fdb7064f59f35507eaf1115dadf6aea503af2bc",
+        "Created": "2026-10-05T06:12:49.431710473Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "node",
+            "server.js"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 662,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-10-05T06:12:49.607639472Z",
+            "FinishedAt": "0001-01-01T00:00:00Z",
+            "Health": {
+                "Status": "unhealthy",
+                "FailingStreak": 137,
+                "Log": [
+                    {
+                        "Start": "2026-10-05T06:46:06.513519452Z",
+                        "End": "2026-10-05T06:46:06.629958502Z",
+                        "ExitCode": 1,
+                        "Output": "wget: server returned error: HTTP/1.1 404 Not Found\n"
+                    },
+                    {
+                        "Start": "2026-10-05T06:46:21.630033056Z",
+                        "End": "2026-10-05T06:46:21.732967651Z",
+                        "ExitCode": 1,
+                        "Output": "wget: server returned error: HTTP/1.1 404 Not Found\n"
+                    },
+                    {
+                        "Start": "2026-10-05T06:46:36.73447147Z",
+                        "End": "2026-10-05T06:46:36.827819086Z",
+                        "ExitCode": 1,
+                        "Output": "wget: server returned error: HTTP/1.1 404 Not Found\n"
+                    },
+                    {
+                        "Start": "2026-10-05T06:46:51.826179127Z",
+                        "End": "2026-10-05T06:46:51.942888384Z",
+                        "ExitCode": 1,
+                        "Output": "wget: server returned error: HTTP/1.1 404 Not Found\n"
+                    },
+                    {
+                        "Start": "2026-10-05T06:47:06.943901514Z",
+                        "End": "2026-10-05T06:47:07.036231257Z",
+                        "ExitCode": 1,
+                        "Output": "wget: server returned error: HTTP/1.1 404 Not Found\n"
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:f0f3905d99db4d5780377e7705598b7e3f4fb4f03be00bda631d8bcf65ac5eeb",
+        "ResolvConfPath": "/var/lib/docker/containers/2a27d56f85067bab13f46c661fdb7064f59f35507eaf1115dadf6aea503af2bc/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/2a27d56f85067bab13f46c661fdb7064f59f35507eaf1115dadf6aea503af2bc/hostname",
+        "HostsPath": "/var/lib/docker/containers/2a27d56f85067bab13f46c661fdb7064f59f35507eaf1115dadf6aea503af2bc/hosts",
+        "LogPath": "/var/lib/docker/containers/2a27d56f85067bab13f46c661fdb7064f59f35507eaf1115dadf6aea503af2bc/2a27d56f85067bab13f46c661fdb7064f59f35507eaf1115dadf6aea503af2bc-json.log",
+        "Name": "/shopnow-backend",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "shopnow-network",
+            "PortBindings": {
+                "5000/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "5000"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                30,
+                120
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": [],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "2a27d56f8506",
+            "Domainname": "",
+            "User": "appuser",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "5000/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "MONGODB_URI=mongodb://shopnow-mongo:27017/shopnow",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=18.20.8",
+                "YARN_VERSION=1.22.22",
+                "NODE_ENV=production",
+                "PORT=5000"
+            ],
+            "Cmd": [
+                "node",
+                "server.js"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "wget -qO- http://127.0.0.1:${PORT}/health || exit 1"
+                ],
+                "Interval": 15000000000,
+                "Timeout": 5000000000,
+                "StartPeriod": 5000000000,
+                "Retries": 3
+            },
+            "Image": "shopnow-backend:v1",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "desktop.docker.io/wsl-distro": "Ubuntu"
+            },
+            "StopTimeout": 1
+        },
+        "NetworkSettings": {
+            "SandboxID": "8e2641559f5566c67443c8aec34d342d2ce103f5d1977f255d93ec9fa9b16de8",
+            "SandboxKey": "/var/run/docker/netns/8e2641559f55",
+            "Ports": {
+                "5000/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "5000"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "5000"
+                    }
+                ]
+            },
+            "Networks": {
+                "shopnow-network": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "ceb4df451532d1ca813c68d2c9df62ed9631f7eaa5c25c445436082ef1388c5a",
+                    "EndpointID": "4de7c55c6e0c5a893824530fef01bfd9df81c0ac407cbc784516bdbf436b3d2b",
+                    "Gateway": "172.21.0.1",
+                    "IPAddress": "172.21.0.3",
+                    "MacAddress": "ee:31:ff:a2:f2:9f",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "shopnow-backend",
+                        "2a27d56f8506"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:d24f03795f2968061a3630d2af2af4826b4efc538d94b03b4e59560f00fcf9db",
+            "size": 2192,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]
