@@ -1,0 +1,43 @@
+
+---
+- name: Verify ShopNow server configuration
+  hosts: jenkins_server
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Check Docker version
+      ansible.builtin.command: docker --version
+      register: docker_version
+      changed_when: false
+
+    - name: Display Docker version
+      ansible.builtin.debug:
+        var: docker_version.stdout
+
+    - name: Check kubectl version
+      ansible.builtin.command: kubectl version --client
+      register: kubectl_version
+      changed_when: false
+
+    - name: Display kubectl version
+      ansible.builtin.debug:
+        var: kubectl_version.stdout
+
+    - name: Check AWS CLI version
+      ansible.builtin.command: aws --version
+      register: aws_version
+      changed_when: false
+
+    - name: Display AWS CLI version
+      ansible.builtin.debug:
+        var: aws_version.stdout
+
+    - name: Check Git version
+      ansible.builtin.command: git --version
+      register: git_version
+      changed_when: false
+
+    - name: Display Git version
+      ansible.builtin.debug:
+        var: git_version.stdout

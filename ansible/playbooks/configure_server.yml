@@ -1,0 +1,54 @@
+
+---
+- name: Configure ShopNow EC2 servers
+  hosts: jenkins_server
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Update apt package cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install required packages
+      ansible.builtin.apt:
+        name: "{{ required_packages }}"
+        state: present
+
+    - name: Install Docker
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - docker-compose-v2
+        state: present
+
+    - name: Ensure Docker service is running
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Add ubuntu user to Docker group
+      ansible.builtin.user:
+        name: ubuntu
+        groups: docker
+        append: true
+
+    - name: Install kubectl
+      ansible.builtin.get_url:
+        url: https://dl.k8s.io/release/v1.36.0/bin/linux/amd64/kubectl
+        dest: /usr/local/bin/kubectl
+        mode: '0755'
+
+    - name: Verify Docker installation
+      ansible.builtin.command: docker --version
+      changed_when: false
+
+    - name: Verify kubectl installation
+      ansible.builtin.command: kubectl version --client
+      changed_when: false
+
+    - name: Display configuration completion
+      ansible.builtin.debug:
+        msg: "ShopNow server configuration completed successfully."

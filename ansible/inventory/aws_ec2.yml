@@ -1,0 +1,18 @@
+---
+plugin: amazon.aws.aws_ec2
+hostvars_prefix: aws_
+
+regions:
+  - ap-southeast-2
+
+filters:
+  tag:Name: shopnow-jenkins-server
+
+hostnames:
+  - private-ip-address
+
+groups:
+  jenkins_server: "'shopnow-jenkins-server' == (aws_ec2_tags | default({})).get('Name', '')"
+
+compose:
+  ansible_user: "'ubuntu'"
