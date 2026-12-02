@@ -1,5 +1,7 @@
 pipeline {
-    agent any
+    agent {
+        label 'shopnow-local-2'
+    }
 
     environment {
         AWS_REGION = 'ap-southeast-2'
