@@ -1,0 +1,75 @@
+
+pipeline {
+    agent any
+
+    environment {
+        ANSIBLE_DIR = 'ansible'
+        AWS_REGION = 'ap-southeast-2'
+        ANSIBLE_INVENTORY = 'inventory/aws_ec2.yml'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Check Ansible') {
+            steps {
+                sh 'ansible --version'
+            }
+        }
+
+        stage('Check Dynamic Inventory') {
+            steps {
+                dir("${ANSIBLE_DIR}") {
+                    sh '''
+                        ansible-inventory -i ${ANSIBLE_INVENTORY} --graph
+                    '''
+                }
+            }
+        }
+
+        stage('Validate Playbooks') {
+            steps {
+                dir("${ANSIBLE_DIR}") {
+                    sh '''
+                        ansible-playbook -i ${ANSIBLE_INVENTORY} --syntax-check playbooks/configure_server.yml
+                        ansible-playbook -i ${ANSIBLE_INVENTORY} --syntax-check playbooks/verify_server.yml
+                    '''
+                }
+            }
+        }
+
+        stage('Configure Server') {
+            steps {
+                dir("${ANSIBLE_DIR}") {
+                    sh '''
+                        ansible-playbook -i ${ANSIBLE_INVENTORY} playbooks/configure_server.yml
+                    '''
+                }
+            }
+        }
+
+        stage('Verify Server') {
+            steps {
+                dir("${ANSIBLE_DIR}") {
+                    sh '''
+                        ansible-playbook -i ${ANSIBLE_INVENTORY} playbooks/verify_server.yml
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'ShopNow Ansible configuration completed successfully.'
+        }
+
+        failure {
+            echo 'ShopNow Ansible configuration failed. Check Jenkins logs.'
+        }
+    }
+}
