@@ -18,4 +18,8 @@ override.tf.json
 
 # Node
 node_modules/
-EOF
+
+# Ansible temporary files
+*.retry
+ansible.log
+.ansible/

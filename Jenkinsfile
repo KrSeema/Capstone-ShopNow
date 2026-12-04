@@ -2,7 +2,6 @@ pipeline {
     agent {
         label 'shopnow-local-2'
     }
-
     environment {
         AWS_REGION = 'ap-southeast-2'
         AWS_ACCOUNT_ID = '495504746163'
@@ -29,7 +28,19 @@ pipeline {
                 echo "Building images with tag: ${IMAGE_TAG}"
             }
         }
+        stage('Test - Backend Syntax') {
+            steps {
+                sh '''
+                    docker run --rm \
+                        -v "$WORKSPACE/backend:/app:ro" \
+                        -w /app \
+                        node:22-alpine \
+                        node --check server.js
 
+                    echo "Backend syntax check passed"
+                '''
+            }
+        }
         stage('ECR Login') {
             steps {
                 sh '''
@@ -79,6 +90,87 @@ pipeline {
 
                     docker push $ECR_REGISTRY/seema-shopnow/admin:v1
                     docker push $ECR_REGISTRY/seema-shopnow/admin:$IMAGE_TAG
+                '''
+            }
+        }
+        stage('Connect to EKS') {
+            steps {
+                sh '''
+                    aws eks update-kubeconfig \
+                        --region "$AWS_REGION" \
+                        --name seema-shopnow-eks
+
+                    kubectl get nodes
+                '''
+            }
+        }
+        stage('Deploy Application to EKS') {
+            steps {
+                sh '''
+                    set -e
+
+                    MANIFESTS=kubernetes/k8s-manifests
+
+                    kubectl apply -f "$MANIFESTS/namespace/"
+                    kubectl apply -f "$MANIFESTS/mongo/"
+
+                    kubectl rollout status statefulset/mongo \
+                        -n seema-shopnow --timeout=300s
+
+                    for APP in backend frontend admin; do
+                        kubectl apply -f "$MANIFESTS/$APP/service.yaml"
+
+                        kubectl set image \
+                            -f "$MANIFESTS/$APP/deployment.yaml" \
+                            "$APP=$ECR_REGISTRY/seema-shopnow/$APP:$IMAGE_TAG" \
+                            --local -o yaml | kubectl apply -f -
+                    done
+                '''
+            }
+        }
+        stage('Configure Auto Scaling') {
+            steps {
+                sh '''
+                    kubectl apply -f kubernetes/k8s-manifests/hpa/hpa.yaml
+
+                    kubectl get hpa -n seema-shopnow
+                '''
+            }
+        }
+        stage('Verify Deployment') {
+            steps {
+                sh '''
+                    set -e
+
+                    for APP in backend frontend admin; do
+                        kubectl rollout status deployment/shopnow-$APP \
+                            -n seema-shopnow --timeout=300s
+                    done
+
+                    kubectl get pods,svc,hpa -n seema-shopnow
+                '''
+            }
+        }
+        stage('Application Smoke Tests') {
+            steps {
+                sh '''
+                    set -e
+
+                    kubectl port-forward svc/backend 18080:5000 \
+                        -n seema-shopnow > /tmp/shopnow-portforward.log 2>&1 &
+
+                    PF_PID=$!
+                    trap 'kill "$PF_PID" 2>/dev/null || true' EXIT
+
+                    curl --fail --silent --show-error \
+                        --retry 10 --retry-connrefused --retry-delay 2 \
+                        http://127.0.0.1:18080/api/health
+
+                    curl --fail --silent --show-error \
+                        http://127.0.0.1:18080/api/products \
+                        -o /dev/null
+
+                    echo "Application smoke tests passed"
                 '''
             }
         }
