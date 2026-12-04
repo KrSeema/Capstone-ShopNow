@@ -9,8 +9,11 @@ pipeline {
         USER_NAME = 'seema'
     }
 
+    triggers {
+        pollSCM('H/2 * * * *')
+    }
+    
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
