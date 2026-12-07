@@ -1,0 +1,23 @@
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: shopnow-jenkins
+  namespace: monitoring
+  labels:
+    release: shopnow-monitoring
+spec:
+  jobName: shopnow-jenkins
+  scrapeInterval: 60s
+  scrapeTimeout: 10s
+  metricsPath: /prometheus/
+  scheme: HTTP
+  staticConfigs:
+    - targets:
+        - '172.31.4.78:8080'
+  basicAuth:
+    username:
+      name: shopnow-jenkins-auth
+      key: username
+    password:
+      name: shopnow-jenkins-auth
+      key: password

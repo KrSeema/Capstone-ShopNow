@@ -237,6 +237,50 @@ data:
             },
             "overrides": []
           }
+        },
+        {
+          "id": 9,
+          "title": "Jenkins Node Build Count",
+          "type": "timeseries",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 32
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "jenkins_node_builds_count",
+              "legendFormat": "{{node}}"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "title": "Jenkins Build Queue Size",
+          "type": "timeseries",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 32
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "jenkins_queue_size_value",
+              "legendFormat": "Build queue"
+            }
+          ]
         }
       ]
     }
