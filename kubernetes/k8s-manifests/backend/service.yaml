@@ -3,11 +3,14 @@ kind: Service
 metadata:
   name: backend
   namespace: seema-shopnow
+  labels:
+    app: shopnow-backend
 spec:
   selector:
     app: shopnow-backend
   ports:
-    - protocol: TCP
+    - name: http
+      protocol: TCP
       port: 5000
       targetPort: 5000
   type: ClusterIP

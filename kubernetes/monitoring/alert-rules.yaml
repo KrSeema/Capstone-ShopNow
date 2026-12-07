@@ -1,0 +1,77 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: shopnow-alerts
+  namespace: monitoring
+spec:
+  groups:
+    - name: shopnow.application
+      rules:
+        - alert: ShopNowBackendDown
+          expr: up{namespace="seema-shopnow",service="backend"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "ShopNow backend is unreachable"
+
+        - alert: ShopNowHighErrorRate
+          expr: |
+            sum(rate(shopnow_http_requests_total{status_code=~"5.."}[5m]))
+            / clamp_min(sum(rate(shopnow_http_requests_total[5m])), 0.001)
+            > 0.05
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "ShopNow HTTP error rate exceeds 5%"
+
+    - name: shopnow.infrastructure
+      rules:
+        - alert: HighNodeCPU
+          expr: |
+            100 * (1 - avg by(instance)
+            (rate(node_cpu_seconds_total{mode="idle"}[5m]))) > 80
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Node CPU utilisation exceeds 80%"
+
+        - alert: HighNodeMemory
+          expr: |
+            100 * (1 - node_memory_MemAvailable_bytes
+            / node_memory_MemTotal_bytes) > 85
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Node memory utilisation exceeds 85%"
+
+        - alert: KubernetesNodeNotReady
+          expr: kube_node_status_condition{condition="Ready",status="true"} == 0
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Kubernetes node is not ready"
+
+        - alert: ShopNowDeploymentUnavailable
+          expr: |
+            kube_deployment_status_replicas_available{namespace="seema-shopnow"} == 0
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "ShopNow deployment has no available replicas"
+
+    - name: shopnow.jenkins
+      rules:
+        - alert: JenkinsServerDown
+          expr: up{job="shopnow-jenkins"} == 0
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Jenkins server is unreachable"
+            description: "Prometheus cannot scrape Jenkins metrics."
