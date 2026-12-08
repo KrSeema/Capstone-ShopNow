@@ -5,10 +5,7 @@ metadata:
   namespace: seema-shopnow
 spec:
   strategy:
-    type: RollingUpdate
-    rollingUpdate:
-      maxSurge: 0
-      maxUnavailable: 1
+    type: Recreate
   replicas: 2
   selector:
     matchLabels:
