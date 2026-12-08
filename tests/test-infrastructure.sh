@@ -52,6 +52,7 @@ assert all(c["status"]["phase"] == "Bound" for c in claims)
 print("PASS: Persistent storage is Bound")
 '
 
+terraform -chdir=terraform init -backend=false -input=false -no-color
 terraform -chdir=terraform validate -no-color
 echo "PASS: Terraform configuration is valid"
 
