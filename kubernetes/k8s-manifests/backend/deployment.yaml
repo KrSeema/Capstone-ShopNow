@@ -6,7 +6,6 @@ metadata:
 spec:
   strategy:
     type: Recreate
-  replicas: 2
   selector:
     matchLabels:
       app: shopnow-backend
