@@ -49,6 +49,11 @@ resource "aws_route_table" "public_rt" {
     gateway_id = aws_internet_gateway.shopnow_igw.id
   }
 
+  route {
+    cidr_block                = "172.31.4.78/32"
+    vpc_peering_connection_id = "pcx-064c00051b4190a34"
+  }
+
   tags = {
     Name = "${var.project_name}-public-rt"
   }
