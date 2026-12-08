@@ -213,6 +213,14 @@ pipeline {
                         '''
                     }
                 }
+
+                stage('Post-Deployment Validation') {
+                    steps {
+                        sh '''
+                            bash tests/run-all-tests.sh
+                        '''
+                    }
+                }
             }
         }
 
