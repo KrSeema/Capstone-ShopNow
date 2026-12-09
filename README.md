@@ -1,353 +1,458 @@
+# ShopNow – DevOps Capstone Project
 
-# 🛒 ShopNow E-Commerce - Kubernetes Learning Project
+## Project Overview
 
-ShopNow is a **Kubernetes learning project** built around a full-stack MERN e-commerce application:
-- **Customer App** (React frontend)  
-- **Admin Dashboard** (React admin panel)  
-- **Backend API** (Express + MongoDB)  
+ShopNow is a cloud-based e-commerce application implementing
+an end-to-end DevOps lifecycle using AWS, Docker, Terraform,
+Ansible, Jenkins, Kubernetes, Prometheus and Grafana.
 
-This project teaches **Kubernetes** from container basics to production-ready deployments with Dockerfiles, Kubernetes manifests, Helm, GitOps and CICD using Jenkins.
+The project demonstrates infrastructure automation,
+continuous integration, continuous deployment, container
+orchestration, monitoring, alerting and automated testing.
 
-## 🎯 Learning Objectives
-- Write Dockerfiles for containerising the application
-- Master Kubernetes fundamentals through hands-on practice
-- Understand and implement HELM Chart for application deployment on kubernetes
-- Implement GitOps workflows using ArgoCD
-- Implement CICD pipelines using Jenkins
+The implementation is divided into six sprints, covering
+the complete DevOps lifecycle from application
+containerization to production-readiness assessment.
 
 ---
 
-## 📁 Project Structure
+## Project Objectives
 
+- Containerize the ShopNow application using Docker.
+- Store and manage container images using Amazon ECR.
+- Provision AWS infrastructure using Terraform.
+- Automate server configuration using Ansible.
+- Implement continuous integration and deployment using Jenkins.
+- Deploy and manage applications on Amazon EKS.
+- Configure Kubernetes horizontal pod autoscaling.
+- Implement centralized monitoring and alerting.
+- Validate external application access using AWS LoadBalancer.
+- Automate application, deployment and infrastructure testing.
+- Evaluate production readiness and optimize AWS costs.
+
+---
+
+## Application Components
+
+| Component | Technology | Purpose |
+|---|---|---|
+| Frontend | React.js and Nginx | Customer shopping interface |
+| Backend | Node.js and Express.js | Application APIs and business logic |
+| Admin | React.js and Nginx | Order and administration dashboard |
+| Database | MongoDB | Persistent application data |
+
+---
+
+## Technology Stack
+
+| Category | Technology |
+|---|---|
+| Cloud Provider | Amazon Web Services |
+| Source Control | Git and GitHub |
+| Containerization | Docker |
+| Container Registry | Amazon ECR |
+| Infrastructure as Code | Terraform |
+| Configuration Management | Ansible |
+| CI/CD | Jenkins |
+| Container Orchestration | Amazon EKS and Kubernetes |
+| Package Management | Helm |
+| Autoscaling | Kubernetes HPA |
+| Persistent Storage | Amazon EBS |
+| Load Balancing | AWS LoadBalancer |
+| Monitoring | Prometheus |
+| Visualization | Grafana |
+| Alerting | Alertmanager and Jenkins Email |
+| Automated Testing | Bash, curl and kubectl |
+
+---
+
+## DevOps Architecture
+
+```mermaid
+flowchart TD
+    DEV[Developer] --> GIT[GitHub]
+    GIT --> JENKINS[Jenkins CI/CD]
+    JENKINS --> TEST[Backend Syntax Validation]
+    TEST --> DOCKER[Docker Build]
+    DOCKER --> ECR[Amazon ECR]
+    ECR --> CHECK{Provision Infrastructure?}
+    CHECK -->|Yes| TF[Terraform]
+    TF --> ANSIBLE[Ansible]
+    ANSIBLE --> EKS[Amazon EKS]
+    CHECK -->|No| EKS
+    EKS --> FRONTEND[Frontend]
+    EKS --> ADMIN[Admin Dashboard]
+    EKS --> BACKEND[Backend]
+    FRONTEND --> BACKEND
+    ADMIN --> BACKEND
+    BACKEND --> MONGO[MongoDB]
+    MONGO --> EBS[Amazon EBS]
+    EKS --> HPA[Horizontal Pod Autoscaler]
+    EKS --> VALIDATION[Automated Validation]
+    VALIDATION --> RESULTS[33 Automated Tests]
+    BACKEND --> PROM[Prometheus]
+    EKS --> PROM
+    JENKINS --> PROM
+    PROM --> GRAFANA[Grafana]
+    PROM --> ALERT[Alertmanager]
+    ALERT --> EMAIL[Email Notifications]
+    USER[Customer] --> LB[Temporary AWS LoadBalancer]
+    LB --> FRONTEND
 ```
+
+The LoadBalancer was provisioned temporarily for external
+application validation and removed after successful testing.
+
+---
+
+## Sprint Implementation Summary
+
+### Sprint 1 – Dockerization and Amazon ECR
+
+- Created Docker images for frontend, backend and admin.
+- Configured Amazon ECR repositories.
+- Implemented Jenkins continuous integration.
+- Automated Docker image builds and pushes to ECR.
+
+**Status: Completed**
+
+### Sprint 2 – Terraform and Amazon EKS
+
+- Provisioned AWS networking infrastructure.
+- Created VPC, subnets, route tables and IAM roles.
+- Provisioned Amazon EKS and managed worker nodes.
+- Configured encrypted remote Terraform state storage.
+- Deployed ShopNow application components on Kubernetes.
+- Configured MongoDB persistent storage.
+
+**Status: Completed**
+
+### Sprint 3 – Ansible Configuration Management
+
+- Created Ansible playbooks for server configuration.
+- Configured dynamic AWS inventory.
+- Automated Jenkins server configuration and verification.
+- Integrated Ansible with the Terraform pipeline.
+- Validated Docker, kubectl, AWS CLI and Git.
+
+**Status: Jenkins server configuration completed**
+
+The separate worker configuration playbook was not executed.
+EKS-managed workers use the AWS-provided containerd runtime.
+
+### Sprint 4 – Jenkins CI/CD and Kubernetes Deployment
+
+- Implemented multi-stage Jenkins CI/CD pipeline.
+- Automated Docker image builds and ECR pushes.
+- Automated application deployment to Amazon EKS.
+- Configured readiness and liveness probes.
+- Installed Kubernetes Metrics Server.
+- Configured Horizontal Pod Autoscalers.
+- Verified automatic scale-up and scale-down.
+- Validated application functionality.
+
+**Status: Completed**
+
+### Sprint 5 – Monitoring and Alerting
+
+- Installed Prometheus and Grafana using Helm.
+- Instrumented the backend with application metrics.
+- Created custom Grafana dashboards.
+- Configured Jenkins monitoring through VPC peering.
+- Configured Prometheus alert rules.
+- Configured Alertmanager email notifications.
+- Verified Jenkins pipeline failure notifications.
+- Demonstrated external application access using AWS LoadBalancer.
+
+**Status: Completed**
+
+### Sprint 6 – Testing and Production Readiness
+
+- Created automated application test cases.
+- Implemented deployment validation.
+- Implemented infrastructure integrity checks.
+- Implemented monitoring validation.
+- Integrated automated testing into Jenkins.
+- Unified Terraform, Ansible and application pipelines.
+- Verified end-to-end pipeline execution.
+- Resolved infrastructure and deployment issues.
+- Verified application and monitoring recovery.
+- Documented production-readiness recommendations.
+
+**Status: Functional implementation completed**
+
+---
+
+## Detailed Sprint Documentation
+
+Click on the respective sprint link to view the detailed implementation,
+configuration, commands, screenshots, troubleshooting and validation results.
+
+| Sprint | Description | Documentation |
+|---|---|---|
+| Sprint 1 | Dockerization and Amazon ECR | [Sprint 1 README](Readme_files/Sprint1-and-Sprint2/README.md) |
+| Sprint 2 | Terraform Infrastructure and Amazon EKS | [Sprint 2 README](Readme_files/Sprint1-and-Sprint2/README.md) |
+| Sprint 3 | Ansible Configuration Management | [Sprint 3 README](Readme_files/Sprint3-and-Sprint4/README.md) |
+| Sprint 4 | Jenkins CI/CD and Kubernetes Deployment | [Sprint 4 README](Readme_files/Sprint3-and-Sprint4/README.md) |
+| Sprint 5 | Prometheus, Grafana, Alerting and LoadBalancer | [Sprint 5 README](Readme_files/Sprint5-and-Sprint6/README.md) |
+| Sprint 6 | Automated Testing and Production Readiness | [Sprint 6 README](Readme_files/Sprint5-and-Sprint6/README.md) |
+
+---
+
+---
+
+## AWS Infrastructure
+
+| Resource | Configuration |
+|---|---|
+| AWS Region | ap-southeast-2 |
+| EKS Cluster | seema-shopnow-eks |
+| EKS Managed Node Group | seema-shopnow-nodes |
+| Worker Instance Type | t3.small |
+| Worker Nodes During Testing | 2 |
+| Worker Operating System | Amazon Linux 2023 |
+| Container Runtime | containerd |
+| Jenkins Server | shopnow-jenkins-server |
+| Jenkins Instance Type | c7i-flex.large |
+| Application Namespace | seema-shopnow |
+| Monitoring Namespace | monitoring |
+| Database Storage | Amazon EBS |
+| Terraform State | Amazon S3 |
+
+---
+
+## Jenkins Pipeline Automation
+
+The project implements three integrated Jenkins jobs.
+
+| Jenkins Job | Responsibility |
+|---|---|
+| shop-now2 | Main application CI/CD pipeline |
+| ShopNow-Terraform-Pipeline | Infrastructure provisioning |
+| shopnow-ansible | Server configuration management |
+
+### Main Pipeline Workflow
+
+1. Checkout source code from GitHub.
+2. Prepare Docker image tags.
+3. Validate backend syntax.
+4. Authenticate with Amazon ECR.
+5. Build and push frontend image.
+6. Build and push backend image.
+7. Build and push admin image.
+8. Optionally execute Terraform and Ansible pipelines.
+9. Connect to Amazon EKS.
+10. Deploy Kubernetes application manifests.
+11. Configure autoscaling.
+12. Verify application deployments.
+13. Execute application smoke tests.
+14. Execute automated post-deployment validation.
+
+Source code changes automatically trigger the main
+pipeline through Jenkins SCM polling.
+
+Infrastructure provisioning is controlled through
+the PROVISION_INFRASTRUCTURE Boolean parameter.
+
+### Successful Unified Pipeline Execution
+
+| Pipeline | Build Number | Result |
+|---|---:|---|
+| Main CI/CD Pipeline | 63 | SUCCESS |
+| Terraform Pipeline | 7 | SUCCESS |
+| Ansible Pipeline | 6 | SUCCESS |
+
+---
+
+## Automated Testing Results
+
+| Test Category | Total Tests | Passed | Failed |
+|---|---:|---:|---:|
+| Application Testing | 4 | 4 | 0 |
+| Deployment Testing | 11 | 11 | 0 |
+| Infrastructure Testing | 8 | 8 | 0 |
+| Monitoring Testing | 10 | 10 | 0 |
+| **Total** | **33** | **33** | **0** |
+
+**Overall Result: SUCCESS – 33/33 automated checks passed.**
+
+Execute the complete automated test suite from the
+project root with the AWS infrastructure running:
+
+```bash
+bash tests/run-all-tests.sh
+```
+
+Manual functional testing also validated product browsing,
+cart management, checkout, invoice generation, admin
+analytics and order status updates.
+
+---
+
+## Monitoring and Alerting
+
+The monitoring implementation provides visibility into:
+
+- Application request rates.
+- HTTP error rates.
+- Application response latency.
+- Backend CPU and memory utilization.
+- Kubernetes infrastructure metrics.
+- Jenkins availability.
+- Jenkins node build activity.
+- Jenkins queue size.
+- Active alerts.
+
+Prometheus collects metrics, Grafana provides dashboard
+visualization and Alertmanager delivers email notifications.
+
+Jenkins also sends email notifications when pipeline
+execution fails.
+
+---
+
+## Repository Structure
+
+```text
 shopNow/
-├── backend/               # Node.js API server
-├── frontend/              # React customer app
-├── admin/                 # React admin dashboard
-├── kubernetes
-│   ├── k8s-manifests/     # Raw Kubernetes YAML files
-│   ├── helm/              # Helm charts for package management
-│   │   └── charts/        # Individual charts
-│   ├── argocd/            # GitOps deployment configs
-│   └── pre-req/           # Cluster prerequisites
-├── jenkins/               # Pipeline definitions (CI & CD)       
-├── docs/                  # learning resources and guides
-└── scripts/               # Automation and utility scripts
+├── frontend/
+├── backend/
+├── admin/
+├── terraform/
+├── ansible/
+├── kubernetes/
+│   ├── k8s-manifests/
+│   └── monitoring/
+├── tests/
+│   ├── test-application.sh
+│   ├── test-deployment.sh
+│   ├── test-infrastructure.sh
+│   ├── test-monitoring.sh
+│   └── run-all-tests.sh
+├── Readme_files/
+│   ├── Sprint1-and-Sprint2/
+│   │   └── README.md
+│   ├── Sprint3-and-Sprint4/
+│   │   └── README.md
+│   └── Sprint5-and-Sprint6/
+│       └── README.md
+├── Jenkinsfile
+└── README.md
 ```
 
 ---
 
-## 🚀 Learning Journey
-
-### Container & Kubernetes Basics
-1. **Start Here**: [docs/K8S-CONCEPTS.md](docs/K8S-CONCEPTS.md) - Core concepts explained
-2. **Raw Kubernetes Manifests**: `kubernetes/k8s-manifests/`
-
-### Package Management & Automation  
-3. **Helm Charts**: `kubernetes/helm/`
-4. **CI/CD Pipelines**: `jenkins/`
-
-### GitOps & Production Readiness
-5. **ArgoCD GitOps**: `kubernetes/argocd/`
-
-
-## Getting Started
-
-## 🛠 Prerequisites & Setup
-
-#### 1. Setup Tools**: [docs/TOOLS-SETUP-GUIDE.md](docs/TOOLS-SETUP-GUIDE.md)
-
-#### 2. AWS ECR Registry Setup 
-```bash
-# Setup AWS credentials first
-aws configure
-# Enter your AWS Access Key ID, Secret Access Key, region (us-east-1), and output format (json)
-
-# Or use environment variables
-export AWS_ACCESS_KEY_ID=your-access-key
-export AWS_SECRET_ACCESS_KEY=your-secret-key
-export AWS_DEFAULT_REGION=us-east-1
-
-# If above credentials are already set, run below command to verify
-aws sts get-caller-identity
-
-# Create ECR repositories either via the aws cli as mentioned below or via console (Has to be done once to create the ECR repo, skip this step when you are rebuilding the docker images):
-
-like:
-
-aws ecr create-repository --repository-name <your-username>-shopnow/frontend --region <region>
-aws ecr create-repository --repository-name <your-username>-shopnow/backend --region <region>
-aws ecr create-repository --repository-name <your-username>-shopnow/admin --region <region>
-
-# Get login token (run this command everytime as the docker credentials are persisted only on the terminal)
-aws ecr get-login-password --region <region> | docker login --username AWS --password-stdin <account-id>.dkr.ecr.<region>.amazonaws.com
-```
-
-
-#### 3. Update Configurations in below mentioned files
-
-
-## 🔧 Personalization Required
-
-**For Multi-User Kubernetes Clusters**: To avoid conflicts when multiple learners use the same cluster, each user must personalize their deployment with unique identifiers.
-
-**IMPORTANT**: This project contains hardcoded references that you must update with your own values:
-
-3.1. Replace "aryan" with your username in these locations:
-
-  **Ingress Paths** (in both Kubernetes manifests and Helm charts):
-   - `kubernetes/k8s-manifests/ingress/ingress-shopnow.yaml`
-     - Change `/aryan` to `/<your-username>`
-     - Change `/aryan-admin` to `/<your-username>-admin`
-   
-   - `kubernetes/helm/charts/frontend/values.yaml`
-     - Change `path: /aryan` to `path: /<your-username>`
-   
-   - `kubernetes/helm/charts/admin/values.yaml`
-     - Change `path: /aryan-admin` to `path: /<your-username>-admin`
-
-
-  **Nginx ConfigMaps**
-   - All references with 'aryan' to <your-username> in following files:
-   - `kubernetes/k8s-manifests/frontend/cm-nginx.yaml`   
-   - `kubernetes/k8s-manifests/admin/cm-nginx.yaml`
-
-
-  **Helm Chart Nginx Configurations**:
-   - All references with 'aryan' in the 'nginx.config' section to <your-username> in following files:
-   - `kubernetes/helm/charts/frontend/values.yaml` 
-   - `kubernetes/helm/charts/admin/values.yaml`
-
-  **Dockerfiles** (Build Arguments):
-   - `frontend/Dockerfile`
-     - Change `ARG USER_NAME=aryan` to `ARG USER_NAME=<your-username>`
-   
-   - `admin/Dockerfile`
-     - Change `ARG USER_NAME=aryan` to `ARG USER_NAME=<your-username>`
-
-  **Build Script** (optional):
-   - `scripts/build-and-push.sh`
-     - Update the example usage comments that reference "aryan"
-
-3.2. **ECR Repository Names** - Update to your username:
-   - All `kubernetes/k8s-manifests/*/deployment.yaml` files
-   - All `kubernetes/helm/charts/*/values.yaml` files
-   - All `jenkins\Jenkinsfile.*.*` files
-   - Change `shopnow/frontend` to `<your-username>-shopnow/frontend`
-   - Change `shopnow/backend` to `<your-username>-shopnow/backend`
-   - Change `shopnow/admin` to `<your-username>-shopnow/admin`
-
-3.3. **Update Namespace** on these locations:
-  - `kubernetes/k8s-manifests/namespace/namespace.yaml` - Change namespace name
-  - All files in `kubernetes/k8s-manifests/*/` - Update namespace references
-  - `kubernetes/argocd/apps/*.yaml` - Update destination namespace
-  - All kubectl commands in this README - Replace `shopnow-demo` with your namespace
-
-3.4. **Update ArgoCD Repository URL**:
-  - In `kubernetes/argocd/umbrella-application.yaml` and all `kubernetes/argocd/apps/*.yaml` files:
-  - Change `repoURL: 'https://github.com/aryanm12/shopNow'` 
-  - To `repoURL: 'https://github.com/<your-github-username>/<your-repo-name>'`
-
-
-
-#### 4. Kubernetes Cluster Access (Make sure to have a running Kubernetes cluster, here is an example to connect with EKS)
-```bash
-# For EKS cluster
-aws eks update-kubeconfig --region <region> --name <your-cluster-name>
-
-# Verify access
-kubectl cluster-info
-kubectl get nodes
-```
-
-Note: All the below mentioned kubectl commands assume that you are working with "shopnow-demo" namespace, update the namespace as per yours where ever you find "shopnow-demo".
-
-#### 5. Docker Registry Secret (Only required for private ECR registry)
-**Note**: Skip this step if using public Docker Hub images or public ECR repositories.
-
-```bash
-# Create registry secret for private ECR image pulls
-kubectl create ns shopnow-demo
-kubectl create secret docker-registry ecr-secret --docker-server=<account-id>.dkr.ecr.us-east-1.amazonaws.com --docker-username=AWS --docker-password=$(aws ecr get-login-password --region us-east-1) --namespace=shopnow-demo
-```
-
-#### 6. Install Pre-requisites in the Kubernetes Environment (Has to be done once per Kubernetes Cluster)
-```bash
-# Install metrics server (required for resource monitoring and HPA)
-kubectl apply -f kubernetes/pre-req/metrics-server.yaml
-
-# Install ingress-nginx controller (for external access)
-# For EKS, other cloud provider will have different file
-kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.12.0-beta.0/deploy/static/provider/aws/deploy.yaml
-
-# For local development (minikube/kind/Docker Desktop)
-kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.8.1/deploy/static/provider/kind/deploy.yaml
-
-# Verify installations
-kubectl get pods -n kube-system
-kubectl get pods -n ingress-nginx
-kubectl top nodes  # Should work after metrics server is running
-kubectl top pods  # Should work after metrics server is running
-
-# To enable Persistent Storage
-
-# First install the EBS CSI driver as an EKS Addon
-
--> In the EKS Console, open your cluster → go to Add-ons → click Get more add-ons → select Amazon EBS CSI driver → click Next.
--> On the configuration page, Under Pod identity association, choose Create a new IAM role, and the console will auto-attach the AmazonEBSCSIDriverPolicy.
--> Confirm and click Create. The add-on installs, the IAM role is associated with the SA via Pod Identity, and the driver starts running.
--> Verify under Add-ons tab that the EBS CSI driver is active and under Pod identity associations tab you see the SA <-> IAM role mapping.
-
-# Install storage class for persistent volumes
-kubectl apply -f kubernetes/pre-req/storageclass-gp3.yaml
-
-# Verify storage class installation
-kubectl get storageclass
-
-
-```
-
-
-## ⚡ Build and Deploy the micro-services
-
-### 1. Build the docker images and push it to the ECR registry created above
-
-```bash
-scripts/build-and-push.sh <account-id>.dkr.ecr.<region>.amazonaws.com/<registry-name> <tag-name-number> <your-username> 
-
-# Example for user 'aryan' with tag 'latest' and ECR registry '975050024946.dkr.ecr.ap-southeast-1.amazonaws.com/shopnow':
-./scripts/build-and-push.sh 975050024946.dkr.ecr.ap-southeast-1.amazonaws.com/shopnow latest aryan
-
-
-```
-
-### 2. Choose Your Deployment Method
-
-**Option A: Raw Kubernetes Manifests**
-```bash
-kubectl apply -f kubernetes/k8s-manifests/namespace/
-kubectl apply -f kubernetes/k8s-manifests/database/
-kubectl apply -f kubernetes/k8s-manifests/backend/
-kubectl apply -f kubernetes/k8s-manifests/frontend/
-kubectl apply -f kubernetes/k8s-manifests/admin/
-kubectl apply -f kubernetes/k8s-manifests/ingress/
-kubectl apply -f kubernetes/k8s-manifests/daemonsets-example/
-```
-
-**Option B: Helm Charts**
-
-```bash
-helm upgrade --install mongo kubernetes/helm/charts/mongo -n shopnow-demo --create-namespace
-helm upgrade --install backend kubernetes/helm/charts/backend -n shopnow-demo
-helm upgrade --install frontend kubernetes/helm/charts/frontend -n shopnow-demo
-helm upgrade --install admin kubernetes/helm/charts/admin -n shopnow-demo
-```
-
-**Option C: ArgoCD GitOps**
-```bash
-# Install ArgoCD first
-kubectl create namespace argocd
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
-
-# Create target namespace
-kubectl create namespace shopnow-demo
-
-# Deploy applications
-kubectl apply -f kubernetes/argocd/umbrella-application.yaml
-
-# Check all ArgoCD application status:
-kubectl get applications -n argocd
-
-```
-
-### 3. Create users in MongoDB after the mongodb pods are healthy
-
-```bash
-
-# check the status of the mongo-0 pods 
-kubectl get pods -n shopnow-demo
-
-# if mongo-0 pod is healthy, then run following command to create a user for the backend to connect
-# user credentials should be same as mentioned in the backend secrets-db.yaml file
-# First exex into the pods
-kubectl -n shopnow-demo exec -it mongo-0 -- mongosh
-
-# Run below commands
-use admin;
-db.createUser({
-  user: 'shopuser',
-  pwd: 'ShopNowPass123',
-  roles: [
-    { role: 'readWrite', db: 'shopnow' },
-    { role: 'dbAdmin', db: 'shopnow' }
-  ]
-});
-
-exit
-
-# Restart backend deployment
-kubectl rollout restart deploy backend -n shopnow-demo
-```
-
-### 3. Check the resources deployed
-
-```bash
-# Check Pods
-kubectl get pods -n shopnow-demo
-
-# Check Deployment
-kubectl get deploy -n shopnow-demo
-
-# Check Services
-kubectl get svc -n shopnow-demo
-
-# Check daemonsets
-kubectl get daemonsets -n shopnow-demo
-
-# Check statefulsets
-kubectl get statefulsets -n shopnow-demo
-
-# Check HPA
-kubectl get hpa -n shopnow-demo
-
-# Check all of the above at once
-kubectl get all -n shopnow-demo
-
-# Check configmaps
-kubectl get cm -n shopnow-demo
-
-# Check secrets
-kubectl get secrets -n shopnow-demo
-
-# Check ingress
-kubectl get ing -n shopnow-demo
-
-# Sequence to debug in case of any issue with the pods
-kubectl get pods -n shopnow-demo
-kubectl describe pod backend-746cc99cd-cqrgf -n shopnow-demo # Assuming that pod backend-746cc99cd-cqrgf has an error
-kubectl logs backend-746cc99cd-cqrgf -n shopnow-demo --previous # If no details are found in the above command or if details like liveness probe failed are coming
-
-```
-
+## Security Implementation
+
+- IAM-based AWS resource access.
+- Restricted Jenkins security group access.
+- Private Kubernetes services.
+- Encrypted and versioned Terraform state storage.
+- Kubernetes Secrets for monitoring credentials.
+- Private Jenkins monitoring through VPC peering.
+- Jenkins agent credential replacement.
+- Removal of the temporary public LoadBalancer after testing.
+
+Sensitive credentials must not be committed to GitHub.
 
 ---
 
-## 🌐 Access the Apps
+## AWS Cost Optimization
 
-* **Customer App** → [http://<load-balancer-ip-or-dns>/<your-username>](http://<load-balancer-ip-or-dns>/<your-username>)
-* **Admin Dashboard** → [http://<load-balancer-ip-or-dns>/<your-username>-admin](http://<load-balancer-ip-or-dns>/<your-username>-admin)
+The project was implemented with a maximum total
+AWS budget target of USD 90.
+
+Cost optimization measures include:
+
+- Using small EKS worker instances.
+- Scaling worker nodes to zero during inactivity.
+- Stopping Jenkins EC2 when not required.
+- Removing temporary LoadBalancer resources.
+- Limiting Prometheus data retention.
+- Avoiding unnecessary monitoring storage.
+- Reusing existing infrastructure.
+
+The EKS control plane and retained storage resources
+may continue to incur charges even when worker nodes
+and Jenkins are stopped.
 
 ---
 
-## Additional Notes
+## Production Readiness and Future Enhancements
 
-**Check the Application Architecture details**: [docs/APPLICATION-ARCHITECTURE.md](docs/APPLICATION-ARCHITECTURE.md)
-**Check the Troubleshooting Guide**: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
+The project successfully demonstrates a functional
+end-to-end DevOps implementation.
+
+Recommended production enhancements include:
+
+- Increase worker-node capacity.
+- Implement cluster autoscaling.
+- Restore rolling deployments and storage-controller redundancy.
+- Implement highly available MongoDB.
+- Configure database-aware readiness checks.
+- Enable HTTPS and TLS encryption.
+- Implement permanent secured ingress.
+- Enable persistent monitoring storage.
+- Strengthen IAM least-privilege policies.
+- Fully automate VPC peering using Terraform.
+- Implement automated security and vulnerability scanning.
+- Expand business-transaction and performance testing.
+- Validate a complete pipeline run on the replacement Jenkins agent.
+- Conduct formal stakeholder acceptance testing.
+
+The current environment is suitable for a functional
+capstone demonstration. Further improvements are required
+for unrestricted production deployment.
+
 ---
 
-## 👨‍💻 Author
+## Project Achievements
 
-## K Mohan Krishna
+| Deliverable | Result |
+|---|---|
+| Docker Containerization | Completed |
+| Amazon ECR Integration | Completed |
+| Terraform Infrastructure Automation | Completed |
+| Ansible Jenkins Configuration | Completed |
+| Jenkins CI/CD | Completed |
+| Amazon EKS Deployment | Completed |
+| Horizontal Pod Autoscaling | Verified |
+| LoadBalancer External Access | Verified |
+| Prometheus Monitoring | Verified |
+| Grafana Dashboards | Verified |
+| Email Alert Notifications | Verified |
+| Automated Testing | 33/33 Passed |
+| Unified Pipeline Execution | Successful |
+| Application Recovery | Verified |
+| Production Readiness Assessment | Documented |
 
 ---
+
+## Conclusion
+
+The ShopNow DevOps Capstone Project demonstrates the
+successful integration of cloud infrastructure,
+containerization, configuration management, CI/CD,
+Kubernetes orchestration, monitoring, alerting and
+automated validation.
+
+The unified pipeline successfully executed Terraform,
+Ansible, application deployment and post-deployment
+validation, with all 33 automated checks passing.
+
+The project establishes a strong foundation for
+scalable, reliable and automated application delivery.
+
+---
+
+## Author
+
+**Seema Kanwar**
+
+DevOps Capstone Project – ShopNow
+
+**Completion:** December 2026
+
+**Project Status:** Functional implementation completed;
+production enhancements documented.
 
