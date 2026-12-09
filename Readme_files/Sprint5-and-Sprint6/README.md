@@ -203,7 +203,7 @@ kubectl get svc -n monitoring
 
 ### Screenshot – Monitoring Stack Installation
 
-![Monitoring Stack Installation](Readme_files/Sprint5-and-Sprint6/Sprint5-01-Monitoring-Installation.png)
+![Monitoring Stack Installation](./Sprint5-01-Monitoring-Installation.png)
 
 ## 3.5 Monitoring Components
 
@@ -286,7 +286,7 @@ The endpoint exposes metrics in Prometheus format.
 
 ### Screenshot – Backend Metrics Endpoint
 
-![Backend Metrics](Readme_files/Sprint5-and-Sprint6/Sprint5-02-Backend-Metrics.png)
+![Backend Metrics](./Sprint5-02-Backend-Metrics.png)
 
 ---
 
@@ -340,7 +340,7 @@ The ShopNow backend target was successfully verified as UP.
 
 ### Screenshot – Prometheus Targets
 
-![Prometheus Targets](Readme_files/Sprint5-and-Sprint6/Sprint5-03-Prometheus-Targets.png)
+![Prometheus Targets](./Sprint5-03-Prometheus-Targets.png)
 
 ## 5.3 PromQL Queries
 
@@ -378,7 +378,7 @@ during functional verification.
 
 ### Screenshot – Prometheus Application Queries
 
-![Prometheus Queries](Readme_files/Sprint5-and-Sprint6/Sprint5-04-Prometheus-Queries.png)
+![Prometheus Queries](./Sprint5-04-Prometheus-Queries.png)
 
 ---
 
@@ -435,11 +435,11 @@ successfully displayed in Grafana.
 
 ### Screenshot – ShopNow Grafana Dashboard
 
-![Grafana Dashboard](Readme_files/Sprint5-and-Sprint6/Sprint5-05-Grafana-Dashboard.png)
+![Grafana Dashboard](./Sprint5-05-Grafana-Dashboard.png)
 
 ### Screenshot – Kubernetes Infrastructure Dashboard
 
-![Kubernetes Dashboard](Readme_files/Sprint5-and-Sprint6/Sprint5-06-Kubernetes-Dashboard.png)
+![Kubernetes Dashboard](./Sprint5-06-Kubernetes-Dashboard.png)
 
 ---
 
@@ -490,7 +490,7 @@ Credentials are not stored in the Git repository.
 
 ### Screenshot – VPC Peering Connection
 
-![VPC Peering](Readme_files/Sprint5-and-Sprint6/Sprint5-07-VPC-Peering.png)
+![VPC Peering](./Sprint5-07-VPC-Peering.png)
 
 ## 7.3 Jenkins Scrape Configuration
 
@@ -525,7 +525,7 @@ The Jenkins Prometheus target was successfully verified as UP.
 
 ### Screenshot – Jenkins Prometheus Target
 
-![Jenkins Target](Readme_files/Sprint5-and-Sprint6/Sprint5-08-Jenkins-Prometheus-Target.png)
+![Jenkins Target](./Sprint5-08-Jenkins-Prometheus-Target.png)
 
 ## 7.4 Jenkins Metrics
 
@@ -544,7 +544,7 @@ activity and pending workload.
 
 ### Screenshot – Jenkins Monitoring Metrics
 
-![Jenkins Metrics](Readme_files/Sprint5-and-Sprint6/Sprint5-09-Jenkins-Metrics.png)
+![Jenkins Metrics](./Sprint5-09-Jenkins-Metrics.png)
 
 ---
 
@@ -583,7 +583,7 @@ kubectl get prometheusrule -n monitoring
 
 ### Screenshot – Prometheus Alert Rules
 
-![Alert Rules](Readme_files/Sprint5-and-Sprint6/Sprint5-10-Prometheus-Alert-Rules.png)
+![Alert Rules](./Sprint5-10-Prometheus-Alert-Rules.png)
 
 ## 8.2 Alertmanager Email Configuration
 
@@ -636,11 +636,11 @@ received during deployment troubleshooting.
 
 ### Screenshot – Firing Test Alert
 
-![Firing Alert](Readme_files/Sprint5-and-Sprint6/Sprint5-11-Firing-Test-Alert.png)
+![Firing Alert](./Sprint5-11-Firing-Test-Alert.png)
 
 ### Screenshot – Alertmanager Email Notification
 
-![Alertmanager Email](Readme_files/Sprint5-and-Sprint6/Sprint5-12-Alertmanager-Email.png)
+![Alertmanager Email](./Sprint5-12-Alertmanager-Email.png)
 
 ## 8.4 Jenkins Email Notifications
 
@@ -663,11 +663,11 @@ notification were successfully received.
 
 ### Screenshot – Jenkins Email Configuration
 
-![Jenkins Email Configuration](Readme_files/Sprint5-and-Sprint6/Sprint5-13-Jenkins-Email-Configuration.png)
+![Jenkins Email Configuration](./Sprint5-13-Jenkins-Email-Configuration.png)
 
 ### Screenshot – Jenkins Pipeline Failure Notification
 
-![Jenkins Failure Email](Readme_files/Sprint5-and-Sprint6/Sprint5-14-Jenkins-Failure-Email.png)
+![Jenkins Failure Email](./Sprint5-14-Jenkins-Failure-Email.png)
 
 Sensitive information must be masked in all screenshots.
 
@@ -708,11 +708,11 @@ for this temporary external-access demonstration.
 
 ### Screenshot – Kubernetes LoadBalancer Service
 
-![LoadBalancer Service](Readme_files/Sprint5-and-Sprint6/LoadBalancer-01-Kubernetes-Service.png)
+![LoadBalancer Service](./LoadBalancer-01-Kubernetes-Service.png)
 
 ### Screenshot – AWS LoadBalancer
 
-![AWS LoadBalancer](Readme_files/Sprint5-and-Sprint6/LoadBalancer-02-AWS-LoadBalancer.png)
+![AWS LoadBalancer](./LoadBalancer-02-AWS-LoadBalancer.png)
 
 ## 9.3 Access the Application
 
@@ -756,7 +756,7 @@ functionality were successfully demonstrated.
 
 ### Screenshot – ShopNow Public Application
 
-![Public ShopNow Application](Readme_files/Sprint5-and-Sprint6/LoadBalancer-03-ShopNow-Application.png)
+![Public ShopNow Application](./LoadBalancer-03-ShopNow-Application.png)
 
 ## 9.4 Remove the LoadBalancer
 
@@ -787,7 +787,7 @@ Both checks returned empty results during cleanup.
 
 ### Screenshot – LoadBalancer Cleanup
 
-![LoadBalancer Cleanup](Readme_files/Sprint5-and-Sprint6/LoadBalancer-04-Cleanup.png)
+![LoadBalancer Cleanup](./LoadBalancer-04-Cleanup.png)
 
 ---
 
@@ -853,7 +853,7 @@ Result: **4/4 tests passed.**
 
 ### Screenshot – Application Tests
 
-![Application Tests](Readme_files/Sprint5-and-Sprint6/Sprint6-01-Application-Tests.png)
+![Application Tests](./Sprint6-01-Application-Tests.png)
 
 ## 11.2 Deployment Tests
 
@@ -887,7 +887,7 @@ Result: **11/11 tests passed.**
 
 ### Screenshot – Deployment Tests
 
-![Deployment Tests](Readme_files/Sprint5-and-Sprint6/Sprint6-02-Deployment-Tests.png)
+![Deployment Tests](./Sprint6-02-Deployment-Tests.png)
 
 ## 11.3 Infrastructure Tests
 
@@ -918,7 +918,7 @@ Result: **8/8 tests passed.**
 
 ### Screenshot – Infrastructure Tests
 
-![Infrastructure Tests](Readme_files/Sprint5-and-Sprint6/Sprint6-03-Infrastructure-Tests.png)
+![Infrastructure Tests](./Sprint6-03-Infrastructure-Tests.png)
 
 ## 11.4 Monitoring Tests
 
@@ -951,7 +951,7 @@ Result: **10/10 tests passed.**
 
 ### Screenshot – Monitoring Tests
 
-![Monitoring Tests](Readme_files/Sprint5-and-Sprint6/Sprint6-04-Monitoring-Tests.png)
+![Monitoring Tests](./Sprint6-04-Monitoring-Tests.png)
 
 ## 11.5 Complete Automated Test Suite
 
@@ -983,7 +983,7 @@ performance or business-transaction testing.
 
 ### Screenshot – Complete End-to-End Test Suite
 
-![End-to-End Tests](Readme_files/Sprint5-and-Sprint6/Sprint6-05-End-to-End-Tests.png)
+![End-to-End Tests](./Sprint6-05-End-to-End-Tests.png)
 
 ## 11.6 Manual Functional Test Cases
 
@@ -1078,11 +1078,11 @@ reported as successful.
 
 ### Screenshot – Jenkins Automated Testing
 
-![Jenkins Automated Tests](Readme_files/Sprint5-and-Sprint6/Sprint6-06-Jenkins-Automated-Tests.png)
+![Jenkins Automated Tests](./Sprint6-06-Jenkins-Automated-Tests.png)
 
 ### Screenshot – Successful CI/CD Pipeline
 
-![Jenkins Pipeline Success](Readme_files/Sprint5-and-Sprint6/Sprint6-07-Jenkins-Pipeline-Success.png)
+![Jenkins Pipeline Success](./Sprint6-07-Jenkins-Pipeline-Success.png)
 
 ---
 
@@ -1179,7 +1179,7 @@ remain manually managed.
 
 ### Screenshot – Terraform No Infrastructure Drift
 
-![Terraform No Drift](Readme_files/Sprint5-and-Sprint6/Sprint6-08-Terraform-No-Drift.png)
+![Terraform No Drift](./Sprint6-08-Terraform-No-Drift.png)
 
 ## 13.4 Ansible Automation
 
@@ -1239,19 +1239,19 @@ The application deployment, smoke tests and all
 
 ### Screenshot – Unified Pipeline Success
 
-![Unified Pipeline](Readme_files/Sprint5-and-Sprint6/Sprint6-09-Unified-Pipeline-Success.png)
+![Unified Pipeline](./Sprint6-09-Unified-Pipeline-Success.png)
 
 ### Screenshot – Final Automated Test Summary
 
-![Final Test Summary](Readme_files/Sprint5-and-Sprint6/Sprint6-10-Final-Test-Summary.png)
+![Final Test Summary](./Sprint6-10-Final-Test-Summary.png)
 
 ### Screenshot – Terraform Apply Success
 
-![Terraform Apply](Readme_files/Sprint5-and-Sprint6/Sprint6-11-Terraform-Apply-Success.png)
+![Terraform Apply](./Sprint6-11-Terraform-Apply-Success.png)
 
 ### Screenshot – Terraform Triggering Ansible
 
-![Terraform Ansible Trigger](Readme_files/Sprint5-and-Sprint6/Sprint6-12-Terraform-Ansible-Trigger.png)
+![Terraform Ansible Trigger](./Sprint6-12-Terraform-Ansible-Trigger.png)
 
 ---
 
@@ -1553,7 +1553,7 @@ targets were reported as UP.
 
 ### Screenshot – Final Prometheus Targets
 
-![Final Prometheus Targets](Readme_files/Sprint5-and-Sprint6/Sprint6-13-Final-Prometheus-Targets.png)
+![Final Prometheus Targets](./Sprint6-13-Final-Prometheus-Targets.png)
 
 ## 15.4 Final Grafana Verification
 
@@ -1562,7 +1562,7 @@ live monitoring metrics following infrastructure recovery.
 
 ### Screenshot – Final Grafana Dashboard
 
-![Final Grafana Dashboard](Readme_files/Sprint5-and-Sprint6/Sprint6-14-Final-Grafana-Dashboard.png)
+![Final Grafana Dashboard](./Sprint6-14-Final-Grafana-Dashboard.png)
 
 ## 15.5 Final Validation Summary
 
