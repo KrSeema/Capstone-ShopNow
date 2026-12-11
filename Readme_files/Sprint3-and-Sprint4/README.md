@@ -443,6 +443,8 @@ kubectl get deployments -n seema-shopnow \
   -o custom-columns='NAME:.metadata.name,IMAGE:.spec.template.spec.containers[*].image'
 ```
 
+![Image Verification](../../screenshots/image_version_verification.png)
+
 ## 20. Kubernetes Health Checks
 
 Readiness and liveness probes are configured for the frontend, backend and admin deployments.
@@ -493,6 +495,8 @@ kubectl top pods -n seema-shopnow
 
 Metrics Server enables CPU-based Horizontal Pod Autoscaler operation.
 
+![EKS Metric Server](../../screenshots/eks_metric_server.png)
+
 ## 23. Horizontal Pod Autoscaling
 
 The HPA configuration is maintained in:
@@ -500,6 +504,7 @@ The HPA configuration is maintained in:
 ```text
 kubernetes/k8s-manifests/hpa/hpa.yaml
 ```
+![EKS HPA](../../screenshots/eks_hpa.png)
 
 The autoscaling/v2 API was used.
 
@@ -578,6 +583,8 @@ git commit --allow-empty \
 git push origin main
 ```
 
+![EKS Automatic Trigger](../../screenshots/automatic_trigger.png)
+
 ### Actual Jenkins result
 
 ```json
@@ -600,6 +607,8 @@ git push origin main
 All three Kubernetes application deployments were verified to use images tagged `732a505`.
 
 This confirms successful automatic CI/CD execution from GitHub push to Kubernetes deployment.
+
+![EKS Automatic Trigger](../../screenshots/automatic_trigger.png)
 
 ## 26. Application Functional Testing
 
