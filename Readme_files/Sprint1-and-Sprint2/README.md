@@ -122,6 +122,8 @@ Verified image tags included:
 - `v1`
 - `24d63f1`
 
+![AWS ECR](../../screenshots/AWS-ECR-Repositories.png)
+
 ## 2.4 Jenkins Server Setup
 
 A dedicated EC2 instance was created to host Jenkins.
@@ -158,6 +160,10 @@ The pipeline contains the following stages:
 6. Build and Push Admin – builds and pushes the admin image.
 
 The pipeline successfully completed and pushed all three Docker images to their respective ECR repositories.
+
+![Jenkin Job](../../screenshots/JenkinJob.png)
+
+![Jenkin Jbb](../../screenshots/JenkinJob2.png)
 
 ## 2.6 Sprint 1 Validation
 
@@ -221,6 +227,8 @@ An Amazon S3 bucket was configured for remote Terraform state storage.
 
 This configuration helps maintain centralized Terraform state and supports state locking.
 
+![AWS Terraorm State Locking](../../screenshots/AWS-S3-Terraform-State.png)
+
 ## 3.4 Terraform Validation
 
 The following commands were used during infrastructure validation:
@@ -231,6 +239,12 @@ terraform init
 terraform validate
 terraform plan
 ```
+![Terraform](../../screenshots/terraform_init.png)
+
+![Terraform](../../screenshots/terraform_validate.png)
+
+![Terraform](../../screenshots/terraform_plan.png)
+
 
 Terraform validation completed successfully.
 
@@ -256,6 +270,8 @@ An Amazon EKS cluster was created successfully.
 
 The EKS cluster provides the managed Kubernetes control plane for the ShopNow application.
 
+![AWS EKS](../../screenshots/AWS-EKS-Cluster.png)
+
 ## 3.6 Managed Node Group
 
 A managed node group was configured for running Kubernetes workloads.
@@ -277,6 +293,8 @@ Verification command:
 ```bash
 kubectl get nodes -o wide
 ```
+
+![AWS EKS](../../screenshots/AWS-EKS-NodeGroup.png)
 
 ## 3.7 Kubernetes Configuration
 
@@ -317,6 +335,8 @@ Verification command:
 ```bash
 kubectl get deployments -n seema-shopnow
 ```
+
+![AWS DEployment Status](../../screenshots/AWS-Deployment-Status.png)
 
 ## 3.9 Kubernetes Services
 
@@ -405,42 +425,13 @@ evidence/
 └── sprint-2/
     ├── eks-cluster-status.png
     ├── kubernetes-deployments.png
-    └── kubernetes-services.png
 ```
 
 The screenshots demonstrate the successful completion of the respective sprint activities.
 
 ---
 
-# 5. Pending Work and Future Improvements
-
-The following items are not yet completed and will be addressed in subsequent project work.
-
-## 5.1 Kubernetes Ingress – Pending
-
-Ingress has not yet been implemented.
-
-Future implementation will include:
-
-- Kubernetes Ingress resource.
-- AWS Load Balancer Controller.
-- Application routing through an external endpoint.
-- Frontend, backend and admin routing configuration.
-- External application access testing.
-
-## 5.2 Additional Improvements
-
-Potential future improvements include:
-
-- Jenkins-based automated Kubernetes deployment.
-- Continuous deployment integration.
-- Monitoring and logging.
-- Application availability and scalability testing.
-- Final consolidated project documentation.
-
----
-
-# 6. Cost Management
+# 5. Cost Management
 
 Cost management was considered throughout the project.
 
@@ -469,4 +460,4 @@ Application testing confirmed that the frontend, admin application and products 
 
 The next planned enhancement is Kubernetes Ingress implementation, followed by further automation, testing and final project documentation.
 
-**Overall Status: Sprint 1 Completed | Sprint 2 Core Implementation Completed | Ingress Pending**
+**Overall Status: Sprint 1 Completed | Sprint 2 Core Implementation Completed
