@@ -83,6 +83,8 @@ cd ~/Capstone/shopNow/ansible
 ansible-inventory -i inventory/aws_ec2.yml --graph
 ```
 
+![AWS Ansible](../../screenshots/ansible_connect.png)
+
 ## 6. Ansible Playbooks
 
 ### 6.1 configure_server.yml
@@ -121,6 +123,8 @@ ansible-playbook \
   --syntax-check
 ```
 
+![AWS Ansible](../../screenshots/ansible_validate_syntax.png)
+
 ### Server configuration
 
 ```bash
@@ -128,6 +132,8 @@ ansible-playbook \
   -i inventory/aws_ec2.yml \
   playbooks/configure_server.yml
 ```
+
+![AWS Ansible](../../screenshots/ansible_configure_server.png)
 
 ### Server verification
 
@@ -138,6 +144,9 @@ ansible-playbook \
 ```
 
 These commands require an authorised AWS identity and appropriate connectivity to the target instance.
+
+![AWS Ansible](../../screenshots/ansible_validate_server.png)
+
 
 ### Observed configuration result
 
