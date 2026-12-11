@@ -256,6 +256,32 @@ The final reviewed Terraform plan showed:
 
 The infrastructure was subsequently provisioned using Terraform.
 
+### 3.4.1 Terraform Apply
+
+After reviewing and validating the Terraform plan, the
+infrastructure was provisioned using the following command:
+
+```bash
+terraform apply
+```
+
+Terraform successfully provisioned the AWS infrastructure,
+including the VPC, public and private subnets, route tables,
+Internet Gateway, IAM roles, Amazon EKS cluster and managed
+node group.
+
+Successful infrastructure provisioning is demonstrated
+by the AWS VPC, EKS cluster and managed node group
+screenshots below.
+
+Subsequent automated Terraform Apply execution is
+documented in the Sprint 5 and Sprint 6 README.
+
+
+The Terraform state was maintained in the configured Amazon
+S3 remote backend, enabling consistent infrastructure
+management and subsequent automated provisioning through Jenkins.
+
 ## 3.5 Amazon EKS Cluster
 
 An Amazon EKS cluster was created successfully.
