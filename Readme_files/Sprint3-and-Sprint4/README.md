@@ -786,39 +786,6 @@ EKS control plane, retained EBS storage, ECR storage and other applicable AWS ch
 
 The manual node group scale-down changes the live AWS scaling configuration. Terraform configuration should be reviewed before the next apply because it may restore the configured worker-node capacity.
 
-# Project Evidence and Documentation
-
-## 33. Sprint 3 Screenshot Checklist
-
-- [ ] Ansible dynamic inventory output.
-- [ ] Ansible syntax validation.
-- [ ] Successful Ansible playbook execution.
-- [ ] Ansible server verification.
-- [ ] Successful Jenkins Ansible pipeline.
-- [ ] Successful Terraform pipeline.
-- [ ] Terraform triggering the downstream Ansible job.
-
-## 34. Sprint 4 Screenshot Checklist
-
-- [ ] Jenkins multi-stage pipeline.
-- [ ] Successful Docker image builds.
-- [ ] Amazon ECR image repositories.
-- [ ] Kubernetes deployments and pods.
-- [ ] Frontend application.
-- [ ] Product listing and shopping cart.
-- [ ] Checkout and generated invoice.
-- [ ] Admin application.
-- [ ] Application smoke test success.
-- [ ] Kubernetes Metrics Server output.
-- [ ] HPA scale-up at 125% CPU utilisation.
-- [ ] Two healthy backend pods.
-- [ ] HPA scale-down to one replica.
-- [ ] Jenkins Build #7 success.
-- [ ] SCM change trigger confirmation.
-- [ ] Latest deployed image tag 732a505.
-- [ ] EKS node group desired capacity zero.
-- [ ] Jenkins EC2 stopped confirmation.
-
 ## 35. Security Considerations
 
 - AWS IAM permissions are used for infrastructure and deployment operations.
