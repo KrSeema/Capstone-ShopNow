@@ -205,8 +205,6 @@ kubectl get svc -n monitoring
 
 ### Screenshot – Monitoring Stack Installation
 
-![Monitoring Stack Installation](./Sprint5-01-Monitoring-Installation.png)
-
 ## 3.5 Monitoring Components
 
 | Component | Purpose |
@@ -288,8 +286,6 @@ The endpoint exposes metrics in Prometheus format.
 
 ### Screenshot – Backend Metrics Endpoint
 
-![Backend Metrics](./Sprint5-02-Backend-Metrics.png)
-
 ---
 
 # 5. Prometheus Configuration
@@ -342,7 +338,7 @@ The ShopNow backend target was successfully verified as UP.
 
 ### Screenshot – Prometheus Targets
 
-![Prometheus Targets](./Sprint5-03-Prometheus-Targets.png)
+![Prometheus Targets](../../screenshots/targets.png)
 
 ## 5.3 PromQL Queries
 
@@ -380,8 +376,6 @@ during functional verification.
 
 ### Screenshot – Prometheus Application Queries
 
-![Prometheus Queries](./Sprint5-04-Prometheus-Queries.png)
-
 ---
 
 # 6. Grafana Dashboards
@@ -399,6 +393,8 @@ Open:
 ```text
 http://localhost:3000
 ```
+
+![Prometheus Targets](../../screenshots/grafana-1.png)
 
 Grafana uses Prometheus as its data source.
 
@@ -437,11 +433,7 @@ successfully displayed in Grafana.
 
 ### Screenshot – ShopNow Grafana Dashboard
 
-![Grafana Dashboard](./Sprint5-05-Grafana-Dashboard.png)
-
-### Screenshot – Kubernetes Infrastructure Dashboard
-
-![Kubernetes Dashboard](./Sprint5-06-Kubernetes-Dashboard.png)
+![Grafana Dashboard](../../screenshots/grafana-2.png)
 
 ---
 
@@ -492,7 +484,7 @@ Credentials are not stored in the Git repository.
 
 ### Screenshot – VPC Peering Connection
 
-![VPC Peering](./Sprint5-07-VPC-Peering.png)
+![VPC Peering](../../screenshots/Sprint5-07-VPC-Peering.png)
 
 ## 7.3 Jenkins Scrape Configuration
 
@@ -525,10 +517,6 @@ kubectl get scrapeconfig -n monitoring
 
 The Jenkins Prometheus target was successfully verified as UP.
 
-### Screenshot – Jenkins Prometheus Target
-
-![Jenkins Target](./Sprint5-08-Jenkins-Prometheus-Target.png)
-
 ## 7.4 Jenkins Metrics
 
 The following metrics were verified:
@@ -543,10 +531,6 @@ jenkins_queue_size_value
 
 These metrics provide visibility into Jenkins build
 activity and pending workload.
-
-### Screenshot – Jenkins Monitoring Metrics
-
-![Jenkins Metrics](./Sprint5-09-Jenkins-Metrics.png)
 
 ---
 
@@ -582,10 +566,6 @@ Verify:
 ```bash
 kubectl get prometheusrule -n monitoring
 ```
-
-### Screenshot – Prometheus Alert Rules
-
-![Alert Rules](./Sprint5-10-Prometheus-Alert-Rules.png)
 
 ## 8.2 Alertmanager Email Configuration
 
@@ -638,11 +618,11 @@ received during deployment troubleshooting.
 
 ### Screenshot – Firing Test Alert
 
-![Firing Alert](./Sprint5-11-Firing-Test-Alert.png)
+![Firing Alert](../../screenshots/email-1.png)
 
 ### Screenshot – Alertmanager Email Notification
 
-![Alertmanager Email](./Sprint5-12-Alertmanager-Email.png)
+![Alertmanager Email](../../screenshots/email-2.png)
 
 ## 8.4 Jenkins Email Notifications
 
@@ -665,11 +645,11 @@ notification were successfully received.
 
 ### Screenshot – Jenkins Email Configuration
 
-![Jenkins Email Configuration](./Sprint5-13-Jenkins-Email-Configuration.png)
+![Jenkins Email Configuration](../../screenshots/email-2.png)
 
 ### Screenshot – Jenkins Pipeline Failure Notification
 
-![Jenkins Failure Email](./Sprint5-14-Jenkins-Failure-Email.png)
+![Jenkins Failure Email](../../screenshots/email-failure.png)
 
 Sensitive information must be masked in all screenshots.
 
@@ -707,14 +687,6 @@ through the Kubernetes AWS service controller.
 
 An ALB-based Ingress implementation was not required
 for this temporary external-access demonstration.
-
-### Screenshot – Kubernetes LoadBalancer Service
-
-![LoadBalancer Service](./LoadBalancer-01-Kubernetes-Service.png)
-
-### Screenshot – AWS LoadBalancer
-
-![AWS LoadBalancer](./LoadBalancer-02-AWS-LoadBalancer.png)
 
 ## 9.3 Access the Application
 
@@ -756,10 +728,6 @@ database connectivity was restored.
 External browser accessibility and application
 functionality were successfully demonstrated.
 
-### Screenshot – ShopNow Public Application
-
-![Public ShopNow Application](./LoadBalancer-03-ShopNow-Application.png)
-
 ## 9.4 Remove the LoadBalancer
 
 The LoadBalancer was removed after successful testing
@@ -788,8 +756,6 @@ aws elbv2 describe-load-balancers \
 Both checks returned empty results during cleanup.
 
 ### Screenshot – LoadBalancer Cleanup
-
-![LoadBalancer Cleanup](./LoadBalancer-04-Cleanup.png)
 
 ---
 
@@ -855,7 +821,7 @@ Result: **4/4 tests passed.**
 
 ### Screenshot – Application Tests
 
-![Application Tests](./Sprint6-01-Application-Tests.png)
+![Application Tests](../../screenshots/application_test1.png)
 
 ## 11.2 Deployment Tests
 
@@ -889,7 +855,7 @@ Result: **11/11 tests passed.**
 
 ### Screenshot – Deployment Tests
 
-![Deployment Tests](./Sprint6-02-Deployment-Tests.png)
+![Deployment Tests](../../screenshots/application_test2.png)
 
 ## 11.3 Infrastructure Tests
 
@@ -920,7 +886,7 @@ Result: **8/8 tests passed.**
 
 ### Screenshot – Infrastructure Tests
 
-![Infrastructure Tests](./Sprint6-03-Infrastructure-Tests.png)
+![Infrastructure Tests](../../screenshots/application_test3.png)
 
 ## 11.4 Monitoring Tests
 
@@ -953,7 +919,7 @@ Result: **10/10 tests passed.**
 
 ### Screenshot – Monitoring Tests
 
-![Monitoring Tests](./Sprint6-04-Monitoring-Tests.png)
+![Monitoring Tests](../../screenshots/application_test4.png)
 
 ## 11.5 Complete Automated Test Suite
 
@@ -985,7 +951,7 @@ performance or business-transaction testing.
 
 ### Screenshot – Complete End-to-End Test Suite
 
-![End-to-End Tests](./Sprint6-05-End-to-End-Tests.png)
+![End-to-End Tests](../../screenshots/application_test5.png)
 
 ## 11.6 Manual Functional Test Cases
 
@@ -1077,14 +1043,6 @@ stage('Post-Deployment Validation') {
 A failed validation causes the pipeline to fail,
 preventing an unsuccessful deployment from being
 reported as successful.
-
-### Screenshot – Jenkins Automated Testing
-
-![Jenkins Automated Tests](./Sprint6-06-Jenkins-Automated-Tests.png)
-
-### Screenshot – Successful CI/CD Pipeline
-
-![Jenkins Pipeline Success](./Sprint6-07-Jenkins-Pipeline-Success.png)
 
 ---
 
@@ -1179,10 +1137,6 @@ The EKS-side route is now represented in Terraform.
 The peering connection and Jenkins-side return route
 remain manually managed.
 
-### Screenshot – Terraform No Infrastructure Drift
-
-![Terraform No Drift](./Sprint6-08-Terraform-No-Drift.png)
-
 ## 13.4 Ansible Automation
 
 The Terraform pipeline triggers the Ansible pipeline
@@ -1241,11 +1195,11 @@ The application deployment, smoke tests and all
 
 ### Screenshot – Unified Pipeline Success
 
-![Unified Pipeline](./Sprint6-09-Unified-Pipeline-Success.png)
+![Unified Pipeline](../../screenshots/application_test6.png)
 
 ### Screenshot – Final Automated Test Summary
 
-![Final Test Summary](./Sprint6-10-Final-Test-Summary.png)
+![Final Test Summary](../../screenshots/application_test5.png)
 
 ### Screenshot – Terraform Apply Success
 
@@ -1555,7 +1509,7 @@ targets were reported as UP.
 
 ### Screenshot – Final Prometheus Targets
 
-![Final Prometheus Targets](./Sprint6-13-Final-Prometheus-Targets.png)
+![Final Prometheus Targets](../../screenshots/prometheus.png)
 
 ## 15.4 Final Grafana Verification
 
@@ -1564,7 +1518,7 @@ live monitoring metrics following infrastructure recovery.
 
 ### Screenshot – Final Grafana Dashboard
 
-![Final Grafana Dashboard](./Sprint6-14-Final-Grafana-Dashboard.png)
+![Final Grafana Dashboard](../../screenshots/grafana-2.png)
 
 ## 15.5 Final Validation Summary
 
