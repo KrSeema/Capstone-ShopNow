@@ -688,6 +688,16 @@ through the Kubernetes AWS service controller.
 An ALB-based Ingress implementation was not required
 for this temporary external-access demonstration.
 
+### Screenshot – Kubernetes LoadBalancer Service
+
+![Kubernetes LoadBalancer Service](../../screenshots/LoadBalancer-01-Kubernetes-Service.png)
+
+### Screenshot – AWS Classic Load Balancer
+
+![AWS Classic Load Balancer](../../screenshots/LoadBalancer-02-AWS-LoadBalancer.png)
+
+The Kubernetes LoadBalancer service successfully provisioned an internet-facing AWS Classic Load Balancer, providing external access to the ShopNow frontend.
+
 ## 9.3 Access the Application
 
 Retrieve the external hostname:
@@ -727,6 +737,38 @@ database connectivity was restored.
 
 External browser accessibility and application
 functionality were successfully demonstrated.
+
+### Public Application Access Verification
+
+The ShopNow frontend was successfully accessed through the
+public AWS Load Balancer DNS endpoint.
+
+The following functionality was verified:
+
+- Successful frontend loading through the public endpoint.
+- Product categories, images and prices displayed correctly.
+- Products successfully added to the shopping cart.
+- Checkout completed successfully.
+- Order details persisted in MongoDB.
+- Orders accessible through the private admin dashboard.
+
+### Screenshot – ShopNow Public Frontend
+
+![ShopNow Public Frontend](../../screenshots/LoadBalancer-03-ShopNow-Application.png)
+
+### Screenshot – Shopping Cart
+
+![ShopNow Shopping Cart](../../screenshots/frontend_cart.png)
+
+### Screenshot – Successful Checkout
+
+![ShopNow Checkout](../../screenshots/frontend_checkout.png)
+
+The public endpoint was used for functional validation.
+The admin dashboard, backend and MongoDB services were
+not independently exposed through public Load Balancers.
+
+The Load Balancer DNS hostname is dynamically generated and may change when the service is recreated.
 
 ## 9.4 Remove the LoadBalancer
 
@@ -974,6 +1016,46 @@ the project.
 These results represent manual functional verification
 performed during the capstone, not ten additional
 automated test cases.
+
+### Admin Dashboard and Order Lifecycle Verification
+
+The ShopNow Admin Dashboard was accessed securely through
+Kubernetes port forwarding.
+
+```bash
+kubectl port-forward svc/admin 8081:80 -n seema-shopnow
+```
+
+Admin dashboard URL:
+
+http://localhost:8081/seema-admin/
+
+The following order management functionality was verified:
+
+| Test Case | Result |
+|---|---|
+| Public frontend accessibility | Passed |
+| Product listing and images | Passed |
+| Shopping cart functionality | Passed |
+| Checkout and order creation | Passed |
+| Order visibility in admin dashboard | Passed |
+| Order status: Pending to Ready | Passed |
+| Order status: Ready to Collected | Passed |
+
+### Screenshot – Admin Dashboard
+
+![ShopNow Admin Dashboard](../../screenshots/admin_dashboard.png)
+
+### Screenshot – Order Status Update
+
+![ShopNow Order Status](../../screenshots/admin_order_status.png)
+
+The complete order lifecycle was successfully validated:
+
+**Pending → Ready → Collected**
+
+This confirms end-to-end integration between the frontend,
+backend API, admin dashboard and MongoDB database.
 
 ---
 
