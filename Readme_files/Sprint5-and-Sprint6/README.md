@@ -692,7 +692,7 @@ for this temporary external-access demonstration.
 
 ![Kubernetes LoadBalancer Service](../../screenshots/LoadBalancer-01-Kubernetes-Service.png)
 
-### Screenshot – AWS Classic Load Balancer
+### Screenshot – AWS Load Balancer
 
 ![AWS Classic Load Balancer](../../screenshots/LoadBalancer-02-AWS-LoadBalancer.png)
 
