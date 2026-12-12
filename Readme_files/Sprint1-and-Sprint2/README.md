@@ -277,6 +277,8 @@ screenshots below.
 Subsequent automated Terraform Apply execution is
 documented in the Sprint 5 and Sprint 6 README.
 
+![Terraform Apply](../../screenshots/terraform_apply.png)
+
 
 The Terraform state was maintained in the configured Amazon
 S3 remote backend, enabling consistent infrastructure
