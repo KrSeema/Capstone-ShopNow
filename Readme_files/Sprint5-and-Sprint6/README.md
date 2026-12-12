@@ -799,6 +799,8 @@ Both checks returned empty results during cleanup.
 
 ### Screenshot – LoadBalancer Cleanup
 
+![LoadBalancer Cleanup](../../screenshots/LoadBalancer-04-Cleanup.png)
+
 ---
 
 # 10. Sprint 6 – Testing and Documentation
