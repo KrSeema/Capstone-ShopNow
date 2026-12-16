@@ -325,7 +325,7 @@ kubectl get nodes -o wide
 ![AWS EKS](../../screenshots/AWS-EKS-NodeGroup.png)
 
 
-## 3.6.1 Jenkins and EKS nodes
+## 3.6.1 Jenkins and EKS Nodes
 
 ![AWS Running Instances](../../screenshots/EC2_Running.png)
 
