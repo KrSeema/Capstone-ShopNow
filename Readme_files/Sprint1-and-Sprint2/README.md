@@ -324,6 +324,11 @@ kubectl get nodes -o wide
 
 ![AWS EKS](../../screenshots/AWS-EKS-NodeGroup.png)
 
+## Jenkins and EKS nodes
+
+![AWS Running Instances](../../screenshots/EC2-Running.png)
+
+
 ## 3.7 Kubernetes Configuration
 
 The Kubernetes manifests are maintained in:
